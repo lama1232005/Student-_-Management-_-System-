@@ -28,17 +28,20 @@ public class Main {
                 case "1":
                     System.out.println("enter how many students do you want to add");
                     amount = sc.nextInt();
+                    sc.nextLine();
                     System.out.println("enter the student's info ");
                     System.out.println("___________________________________________");
                     for (int i = 0; i < amount; i++) {
-                        id = sc.nextInt();
-                        sc.nextLine();
                         name = sc.nextLine();
                         age = sc.nextInt();
                         sc.nextLine();
                         major = sc.nextLine();
-                        Student student = new Student(id, name, age, major);
-                        batikh.addStudent(student);
+                        try {
+                            Student student = new Student(name, age, major);
+                            batikh.addStudent(student);
+                        } catch (IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
+                        }
                     }
                     break;
                 case "2":
@@ -66,8 +69,14 @@ public class Main {
                     System.out.println("________________________________");
                     sc.nextLine();
                     major = sc.nextLine();
-                    batikh.updateMajor(id, major);
+                    try {
+                        batikh.updateMajor(id, major);
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+
+                    }
                     break;
+
                 case "6":
                     isOUT = true;
 

@@ -6,14 +6,7 @@ public class Supervisor {
 
 
     public void addStudent(Student s) {
-        boolean isDuplicate = true;
         for (int i = 0; i < students.size(); i++) {
-            if (s.getId() == students.get(i).getId()) {
-                isDuplicate = false;
-                break;
-            }
-        }
-        if (isDuplicate) {
             students.add(s);
         }
     }
@@ -35,18 +28,19 @@ public class Supervisor {
         for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
             if (id == currentStudent.getId()) {
-                System.out.println(currentStudent.getId()  +" "+
-                        currentStudent.getName() +  " "
-                        + currentStudent.getAge() +  " "
+                System.out.println(currentStudent.getId() + " " +
+                        currentStudent.getName() + " "
+                        + currentStudent.getAge() + " "
                         + currentStudent.getMajor()
                 );
                 isFound = true;
                 break;
+
             }
-            System.out.println("_______________________________");
+
         }
         if (!isFound) {
-            System.out.println("NOT FOUNT!");
+            System.out.println("NOT FOUND!");
         }
 
     }

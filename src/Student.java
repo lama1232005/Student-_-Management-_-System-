@@ -3,20 +3,20 @@
 public class Student {
 
 
-    private int id ;
+    private final int id;
     private String name;
     private int age;
     private String major;
+    private static int counter = 0;
 
 
-
-
-    public Student(int id , String name , int age , String major){
-        this.id = id ;
-        this.name = name ;
-        this.age = age ;
-        this.major = major;
+    public Student(String name, int age, String major) {
+        setName(name);
+        setAge(age);
+        setMajor(major);
+        this.id = ++counter;
     }
+
 
     public int getId() {
         return id;
@@ -27,6 +27,7 @@ public class Student {
     }
 
     public int getAge() {
+
         return age;
     }
 
@@ -34,28 +35,44 @@ public class Student {
         return major;
     }
 
-    public void setId(int id) {
-        this.id = id;
-
-    }
 
     public void setName(String name) {
-        this.name = name;
+        if (!isValidName(name)) {
+            throw new IllegalArgumentException("ERROR");
+        } else {
+            this.name = name;
+        }
     }
 
     public void setAge(int age) {
-        if(age<18){
-            System.out.println("error");
-        }
-        else{
+        if (!isValidAge(age)) {
+            throw new IllegalArgumentException("ERROR");
+        } else {
             this.age = age;
         }
     }
 
     public void setMajor(String major) {
-        this.major = major;
+        if (!isValidMajor(major)) {
+            throw new IllegalArgumentException("ERROR");
+        } else {
+            this.major = major;
+        }
+
     }
 
+    private boolean isValidAge(int age) {
+        return age >= 18;
+    }
+
+    private boolean isValidName(String name) {
+        return !name.isEmpty();
+
+    }
+
+    private boolean isValidMajor(String major) {
+        return !major.isEmpty();
+    }
 
 
 }
