@@ -6,77 +6,58 @@ public class Supervisor {
 
 
     public void addStudent(Student s) {
-        for (int i = 0; i < students.size(); i++) {
-            students.add(s);
-        }
+
+        students.add(s);
+
     }
 
 
     public void showStudents() {
         for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
-            System.out.println(currentStudent.getId() + " " + currentStudent.getName() + " "
-                    + currentStudent.getAge() + " "
-                    + currentStudent.getMajor());
+            currentStudent.showInfo();
         }
 
     }
 
 
-    public void searchStudent(int id) {
-        boolean isFound = false;
+    public Student searchStudent(int id) {
         for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
             if (id == currentStudent.getId()) {
-                System.out.println(currentStudent.getId() + " " +
-                        currentStudent.getName() + " "
-                        + currentStudent.getAge() + " "
-                        + currentStudent.getMajor()
-                );
-                isFound = true;
-                break;
-
+                return currentStudent;
             }
 
-        }
-        if (!isFound) {
-            System.out.println("NOT FOUND!");
-        }
 
+        }
+        return null;
     }
 
-    public void deleteStudent(int id) {
-        boolean isFound = false;
+
+    public boolean deleteStudent(int id) {
         for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
             if (id == currentStudent.getId()) {
-                students.remove(currentStudent);
-                isFound = true;
-                break;
+                return students.remove(currentStudent);
+
+
             }
         }
-        if (!isFound) {
-            System.out.println("the student you are searching for is not found !");
 
-        }
-
+        return false;
 
     }
 
-    public void updateMajor(int id, String major) {
-        boolean isFound = false;
+    public boolean updateMajor(int id, String major) {
         for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
             if (id == currentStudent.getId()) {
                 currentStudent.setMajor(major);
-                isFound = true;
-                break;
+                return true;
+
             }
         }
-        if (!isFound) {
-            System.out.println("this student in not found ");
-        }
+
+        return false;
     }
-
-
 }

@@ -39,25 +39,25 @@ public class Student {
     public void setName(String name) {
         if (!isValidName(name)) {
             throw new IllegalArgumentException("ERROR");
-        } else {
-            this.name = name;
         }
+        this.name = name;
+
     }
 
     public void setAge(int age) {
         if (!isValidAge(age)) {
             throw new IllegalArgumentException("ERROR");
-        } else {
-            this.age = age;
         }
+        this.age = age;
+
     }
 
     public void setMajor(String major) {
         if (!isValidMajor(major)) {
             throw new IllegalArgumentException("ERROR");
-        } else {
-            this.major = major;
         }
+        this.major = major;
+
 
     }
 
@@ -72,6 +72,10 @@ public class Student {
 
     private boolean isValidMajor(String major) {
         return !major.isEmpty();
+    }
+
+    public void showInfo() {
+        System.out.println(id + " " + name + " " + age + " " + major);
     }
 
 
